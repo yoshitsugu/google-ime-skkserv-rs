@@ -54,3 +54,14 @@ cargo test --locked live_google_api -- --ignored
 
 Release builds use Rustls for HTTPS without requiring OpenSSL. The release workflow
 builds Linux GNU/musl, Intel/Apple Silicon macOS, and Windows MSVC binaries.
+
+## Dependency checks
+
+CI runs [cargo-deny](https://embarkstudios.github.io/cargo-deny/) against the
+committed lockfile. To run the same audit locally:
+
+```sh
+rustup toolchain install 1.99.1 --profile minimal
+cargo +1.99.1 install cargo-deny --version 0.18.9 --locked
+cargo +1.99.1 deny --workspace --locked check -D warnings
+```
